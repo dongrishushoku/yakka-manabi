@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>薬価改定まなび帳</title>
+<meta name="description" content="薬価改定を初級・中級・上級の3段階で、スキマ時間に1分ずつ学べるアプリ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ホーム -->
+<section class="view" id="v-home">
+ <div class="top"><div class="wrap">
+  <h1>薬価改定<br>まなび帳</h1>
+  <p>1レッスン1〜2分。読んで、2問だけ答える。初級から順に進めば、改定の基本と最新のポイントが話せるようになります。</p>
+  <span class="stamp" id="stamp">2026年度改定対応</span>
+  <div class="figbox">
+   <div class="fig" id="hero" role="img" aria-label="新薬の薬価は維持され、後発品が出ると下がり、5年後からG1で後発品の価格に近づいていくイメージ"></div>
+   <p class="figcap">ある先発品の薬価の一生（イメージ）</p>
+  </div>
+ </div></div>
+ <div class="wrap">
+  <div class="resume" id="resume"></div>
+  <h2>レベルを選ぶ</h2>
+  <div class="levels" id="levels"></div>
+  <footer>
+   <p>出典：厚生労働省「令和8年度薬価制度改革の骨子」（2025年12月26日 中医協了解）、「令和8年度薬価基準改定の概要」、「令和7年医薬品価格調査の速報値」、中医協 薬価専門部会資料（令和9年度薬価改定について）ほか。</p>
+   <p>学習用のまとめです。正式な取扱いは告示・通知で確認してください。進み具合はこの端末のブラウザにだけ保存されます。</p>
+  </footer>
+ </div>
+</section>
+
+<!-- レベル -->
+<section class="view" id="v-level"></section>
+
+<!-- レッスン -->
+<section class="view" id="v-lesson"><div class="wrap lesson" id="lesson"></div></section>
+
+<!-- まとめテスト -->
+<section class="view" id="v-test"><div class="wrap lesson" id="test"></div></section>
+
+<!-- スキマ1問 -->
+<section class="view" id="v-quick"><div class="wrap lesson">
+ <h2 style="margin-top:12px">スキマ1問</h2>
+ <p style="color:var(--mute);font-size:14px">全レベルからランダムに1問。移動中や待ち時間に。</p>
+ <div id="quick"></div>
+</div></section>
+
+<!-- 用語集 -->
+<section class="view" id="v-terms"><div class="wrap lesson">
+ <h2 style="margin-top:12px">用語集</h2>
+ <label for="t-q" style="font-weight:700;font-size:14px">用語をさがす</label>
+ <input id="t-q" type="search" placeholder="例：乖離率、G1、AG">
+ <div class="tlist" id="t-list"></div>
+</div></section>
+
+<nav class="tab" aria-label="メニュー"><div class="wrap">
+ <a href="#home" data-v="home">ホーム</a><a href="#quick" data-v="quick">スキマ1問</a><a href="#terms" data-v="terms">用語集</a>
+</div></nav>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* VOICE everyday learning, calm and quick to scan on a phone between visits
+   IDEA a medicine box: colour blocks per level like dosage strengths, lessons as tablets in a blister
+   PICTURE the life of a drug price on the home screen; on lessons, the reading card itself
+   COLOUR white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d
+   TYPE Zen Kaku Gothic New 900 titles + body, Schibsted Grotesk for figures
+   LAYOUT single column up to 760px, bottom tab bar on phones; level blocks stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111,#e9f5ef);--mute:light-dark(#4a5550,#a9bdb3);--em:#00a86b;--emd:light-dark(#007a4e,#3fd69b);--pk:light-dark(#ffd6e0,#3a1f27);--pkink:light-dark(#7a1d34,#ffc2d1);--line:light-dark(#d9e2dd,#1f3a2e);--card:light-dark(#f4f8f6,#0a2117);--neg:light-dark(#c62845,#ff7b93);--l1:#00a86b;--l2:light-dark(#f08aa4,#d9607e);--l3:light-dark(#111,#e9f5ef)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.num{font-family:"Schibsted Grotesk","Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,4vw)}
+a{color:var(--emd)}
+h1{font:900 clamp(32px,6vw,44px)/1.08 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:900 clamp(24px,4.5vw,30px)/1.25 "Zen Kaku Gothic New",sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 12px}
+.view{display:none}
+.view.on{display:block}
+/* home */
+.top{background:var(--em);color:#fff;padding-block:24px 20px}
+.top p{max-width:32em}
+.stamp{display:inline-block;background:#fff;color:#04140d;font-size:13px;font-weight:700;padding:2px 10px;border-radius:3px}
+.figbox{background:#fff;color:#111;border-radius:8px;padding:10px 10px 4px;margin-top:16px}
+.fig{position:relative;height:190px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Zen Kaku Gothic New",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.figcap{font-size:13px;color:#4a5550;margin:2px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-radius:10px;padding:14px 16px;margin:20px 0}
+.resume b{display:block;font-size:17px}
+.resume small{color:var(--mute);font-size:13px}
+.levels{display:grid;gap:12px;margin:8px 0 20px}
+.lv{display:grid;grid-template-columns:72px minmax(0,1fr);text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.lv .blk{display:grid;place-items:center;font:900 20px "Zen Kaku Gothic New",sans-serif;color:#fff;writing-mode:vertical-rl;letter-spacing:.1em}
+.lv[data-l=mid] .blk{color:#3a0f1c}
+.lv[data-l=adv] .blk{color:var(--bg)}
+.lv .bd{padding:12px 14px}
+.lv .nm{font-weight:900;font-size:19px}
+.lv .gl{font-size:14px;color:var(--mute);margin:2px 0 8px;line-height:1.55}
+.bar{height:8px;background:var(--card);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--em);transition:width .3s}
+.meta{font-size:13px;color:var(--mute);margin-top:4px}
+/* level */
+.lvhead{padding-block:20px 16px;color:#fff}
+.lvhead.basic{background:var(--l1)}
+.lvhead.mid{background:var(--l2);color:#3a0f1c}
+.lvhead.adv{background:var(--l3);color:var(--bg)}
+.lvhead .back{color:inherit;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.lvhead p{margin:4px 0 0;font-size:15px}
+.blister{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.blister a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.blister a:hover{border-color:var(--ink)}
+.pill{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 16px "Schibsted Grotesk",sans-serif;border:2px solid var(--ink);background:var(--bg)}
+.pill.done{background:var(--em);border-color:var(--em);color:#fff}
+.blister .tt{font-weight:700;line-height:1.45}
+.blister .mn{font-size:13px;color:var(--mute);white-space:nowrap}
+/* lesson */
+.lesson{padding-block:16px}
+.crumb{font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.crumb a{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.read{border:2px solid var(--ink);border-radius:12px;padding:18px 18px 8px;margin-top:4px}
+.read ul{padding-left:1.2em;margin:0 0 12px}
+.read li{margin-bottom:4px}
+.talk{background:var(--pk);color:var(--pkink);border-radius:10px;padding:12px 16px;margin:14px 0}
+.talk span{display:block;font-size:13px;font-weight:700}
+.talk q{font-weight:700;font-size:17px;quotes:"「" "」"}
+.chk{margin-top:22px}
+.chk h3{margin:0 0 10px}
+.q{border:1.5px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.qt{font-weight:700;font-size:17px;line-height:1.55;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+button{font:700 15px "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.45}
+button.pri{background:var(--em);border-color:var(--em);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.opts button{text-align:left;font-weight:500;border-width:1.5px}
+.opts button.ok{background:var(--em);border-color:var(--em);color:#fff;font-weight:700}
+.opts button.ng{background:var(--pk);border-color:var(--neg);color:var(--pkink)}
+.ex{margin-top:10px;font-size:15px}
+.ex b.o{color:var(--emd)}
+.ex b.x{color:var(--neg)}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0}
+.score{font:800 clamp(44px,10vw,64px)/1 "Schibsted Grotesk",sans-serif;margin:8px 0}
+/* terms */
+input[type=search]{font:16px "Zen Kaku Gothic New",sans-serif;padding:10px 12px;border:1.5px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px;margin-top:6px}
+.tlist{display:grid;gap:8px;margin-top:14px}
+.term{border-bottom:1px solid var(--line);padding:8px 0}
+.term b{font-size:17px}
+.term .y{font-size:12px;color:var(--mute);margin-left:8px}
+.term p{font-size:15px;margin:2px 0 0}
+.empty{color:var(--mute);padding:20px 0}
+/* bottom nav */
+nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tab .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav.tab a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;text-decoration:none;color:var(--ink)}
+nav.tab a[aria-current=page]{background:var(--ink);color:var(--bg)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
