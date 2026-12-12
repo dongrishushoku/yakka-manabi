@@ -71,7 +71,7 @@ const renderLesson = (l, i) => {
   $('#v-lesson').dataset.lv = l.id;
   $('#lesson').innerHTML = `<div class="crumb"><a href="#${l.id}">← ${esc(l.name)}の一覧</a><span class="num" style="align-self:center;color:var(--mute)">${i + 1} / ${l.lessons.length}・約${les.min}分</span></div>
   <article class="read"><span class="lvtag">${esc(l.name)}・${esc(l.sub)}</span><h2>${esc(les.t)}</h2>
-   <h3 class="ph">ポイント</h3><ul class="pts">${les.pts.map(x => `<li>${x}</li>`).join('')}</ul>
+   ${les.body ? `<h3 class="ph">解説</h3><div class="body">${les.body.map(x => `<p>${x}</p>`).join('')}</div>` : `<h3 class="ph">ポイント</h3><ul class="pts">${les.pts.map(x => `<li>${x}</li>`).join('')}</ul>`}
    ${les.more ? `<p class="more"><span>補足</span>${les.more}</p>` : ''}
   </article>
   <div class="talk"><span>一言で言うと</span><q>${esc(les.talk)}</q></div>

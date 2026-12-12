@@ -97,6 +97,9 @@ p{margin:0 0 12px}
 .pts li:first-child{border-top:0}
 .pts li::before{content:"";position:absolute;left:2px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--m,var(--acc))}
 .pts b{font-weight:700;color:var(--ink);background:linear-gradient(transparent 55%,color-mix(in srgb,var(--m,var(--acc)) 45%,transparent) 55%);padding:0 2px}
+.body p{margin:0 0 14px;font-size:16px;line-height:1.9}
+.body p:last-child{margin-bottom:0}
+.body b{font-weight:700;color:var(--ink);background:linear-gradient(transparent 55%,color-mix(in srgb,var(--m,var(--acc)) 45%,transparent) 55%);padding:0 2px}
 .more{margin:14px 0 0;font-size:14px;color:var(--mute);line-height:1.7;background:var(--bg2);border-radius:10px;padding:10px 12px}
 .more span{display:inline-block;font-size:12px;font-weight:700;color:var(--d,var(--acc));margin-right:8px}
 .chk{margin-top:24px}
