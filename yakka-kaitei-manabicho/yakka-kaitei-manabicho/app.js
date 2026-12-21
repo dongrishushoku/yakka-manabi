@@ -47,7 +47,7 @@ const renderHome = () => {
   const n = nextLesson();
   $('#resume').innerHTML = (n
     ? `<div><small>次のレッスン（${esc(n.l.name)} ${n.i + 1}）</small><b>${esc(n.l.lessons[n.i].t)}</b><small class="num">全体 ${fin} / ${total} 完了</small></div><a href="#${n.l.id}-${n.i + 1}"><button type="button" class="pri" tabindex="-1">続きから</button></a>`
-    : `<div><b>全レッスン完了</b><small>まとめテストやスキマ1問で定着させましょう</small></div><a href="#quick"><button type="button" class="pri" tabindex="-1">スキマ1問</button></a>`)
+    : `<div><b>全レッスン完了</b><small>まとめテストで定着させましょう</small></div><a href="#test-basic"><button type="button" class="pri" tabindex="-1">まとめテスト</button></a>`)
     + (wrong.length ? `<div style="flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px"><small>間違えた問題 <b class="num" style="display:inline">${wrong.length}</b> 問</small><a href="#review"><button type="button" tabindex="-1">復習する</button></a></div>` : '');
   $('#levels').innerHTML = LV.map(l => {
     const d = lvDone(l), t = l.lessons.length, mins = l.lessons.reduce((s, x) => s + x.min, 0);
@@ -97,17 +97,6 @@ const runSeq = (box, ids, title, backHref) => {
   };
   if(!ids.length){ box.innerHTML = `<h2>${esc(title)}</h2><p class="empty">対象の問題はありません。</p><a href="#home"><button type="button" class="pri" tabindex="-1">ホームへ</button></a>`; return; }
   step();
-};
-
-/* ---------- quick ---------- */
-const renderQuick = () => {
-  const pool = ALLQ.filter(id => done[lkey(QMAP[id].lv.id, QMAP[id].li)]);
-  const from = pool.length >= 4 ? pool : ALLQ;
-  const id = from[Math.floor(Math.random() * from.length)], m = QMAP[id];
-  $('#v-quick').dataset.lv = m.lv.id;
-  $('#quick').innerHTML = `<p class="meta">${esc(m.lv.name)}・${esc(m.lv.lessons[m.li].t)}</p>${qHTML(id)}<div class="next" id="qkn" hidden><a href="#${m.lv.id}-${m.li + 1}"><button type="button" tabindex="-1">レッスンを読む</button></a><button type="button" class="pri" id="qkb">もう1問</button></div>`;
-  $('#quick').querySelector('.q').addEventListener('answered', () => { $('#qkn').hidden = false; });
-  $('#qkb').addEventListener('click', renderQuick);
 };
 
 /* ---------- terms ---------- */
@@ -170,8 +159,7 @@ const route = () => {
   const h = location.hash.slice(1) || 'home';
   const lvById = id => LV.find(l => l.id === id);
   let m;
-  if(h === 'quick'){ renderQuick(); show('quick', 'quick'); }
-  else if(h === 'terms'){ show('terms', 'terms'); }
+  if(h === 'terms'){ show('terms', 'terms'); }
   else if(h === 'review'){ delete $('#v-test').dataset.lv; runSeq($('#test'), shuffle(wrong.filter(id => QMAP[id])), '間違えた問題の復習', '#home'); show('test', 'home'); }
   else if((m = h.match(/^test-(\w+)$/)) && lvById(m[1])){ const l = lvById(m[1]); $('#v-test').dataset.lv = l.id; runSeq($('#test'), shuffle(ALLQ.filter(id => QMAP[id].lv === l)), `${l.name}のまとめテスト`, '#' + l.id); show('test', 'home'); }
   else if((m = h.match(/^(\w+)-(\d+)$/)) && lvById(m[1]) && lvById(m[1]).lessons[+m[2] - 1]){ renderLesson(lvById(m[1]), +m[2] - 1); show('lesson', 'home'); }

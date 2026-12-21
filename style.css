@@ -134,7 +134,7 @@ input[type=search]{font:16px "Zen Kaku Gothic New",sans-serif;padding:10px 14px;
 .empty{color:var(--mute);padding:20px 0}
 /* bottom nav */
 nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tab .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:6px}
+nav.tab .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:6px}
 nav.tab a{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;text-decoration:none;color:var(--mute);border-radius:12px}
 nav.tab a[aria-current=page]{background:var(--bg2);color:var(--ink)}
 nav.tab button{border:0;background:none;min-height:48px;color:var(--mute);border-radius:12px;font-weight:700;padding:0}
